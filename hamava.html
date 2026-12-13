@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>همآوا - نسخه نمایشی</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
+<style>:root{--bg:#0a0819;--ink:#f1efff;--muted:#a29ec4;--line:#ffffff1c;--glass:#ffffff0d;--v:#7c5cff;--c:#22e3d6;--p:#ff4d9d;--amber:#ffc247;--grad:linear-gradient(120deg,var(--v),var(--p));color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Vazirmatn,Tahoma,"DejaVu Sans",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.8}
+a{color:var(--c);text-decoration:none}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(100px);opacity:.28;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--v);top:-20%;right:-10%}
+.aurora i:nth-child(2){background:var(--c);bottom:-30%;left:-10%;opacity:.16;animation-delay:-7s}
+.aurora i:nth-child(3){background:var(--p);top:40%;left:40%;opacity:.14;animation-delay:-14s}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px)}
+.card{border-radius:20px;padding:20px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+h1{font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.35;font-weight:900}
+.grad{background:linear-gradient(90deg,var(--c),var(--v),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+small,.muted{color:var(--muted)}
+.btn{font:inherit;font-weight:700;border:1px solid transparent;border-radius:12px;padding:8px 18px;background:var(--grad);color:#fff;cursor:pointer;display:inline-block;text-align:center;box-shadow:0 8px 24px -10px var(--v);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.ghost{background:var(--glass);border-color:var(--line);box-shadow:none}
+.btn.danger{color:#ff8fa3;border-color:#ff5c7a55}
+.btn.sm{padding:3px 10px;font-size:.82rem;border-radius:9px}
+.btn.block{display:block;width:100%;margin-top:12px}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+input,textarea,select{font:inherit;color:var(--ink);background:#00000055;border:1px solid var(--line);border-radius:11px;padding:8px 13px;width:100%}
+textarea{resize:vertical}select option{background:#161230}
+.field{display:block;margin:10px 0;text-align:right}.field span{display:block;font-size:.85rem;color:var(--muted)}
+.check{display:flex;gap:8px;align-items:center;margin:10px 0}.check input{width:auto;accent-color:var(--v)}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-size:1.45rem;font-weight:900}
+.bars{display:flex;align-items:center;gap:3px;height:28px}
+.bars i{width:5px;border-radius:5px;background:linear-gradient(var(--c),var(--v));animation:eq 1.1s ease-in-out infinite alternate;height:40%}
+.bars i:nth-child(2){animation-delay:-.6s;height:90%}.bars i:nth-child(3){animation-delay:-.3s;height:65%}.bars i:nth-child(4){animation-delay:-.9s}
+@keyframes eq{to{height:100%}}
+.landing{max-width:1100px;margin:auto;padding:20px 16px 60px}
+.hero{text-align:center;padding:60px 0 20px}.hero p{max-width:620px;margin:10px auto;color:var(--muted);font-size:1.1rem}
+.join{display:flex;gap:8px;max-width:460px;margin:28px auto;padding:8px;border-radius:18px}.join .btn{white-space:nowrap}
+.wave{width:100%;height:130px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));margin-top:18px}
+.feature span{font-size:2rem}.feature p{color:var(--muted)}
+.feature,.room-card,.ticket{transition:transform .2s,border-color .2s}
+.feature:hover,.room-card:hover,.ticket:hover{transform:translateY(-4px);border-color:#7c5cffaa}
+.room-card>*{margin-bottom:8px}.room-card small{display:block;text-align:right}
+.center{min-height:100vh;display:grid;place-items:center;padding:16px}
+.auth{width:min(100%,400px);text-align:center}.auth h2{margin-top:10px}.auth>a{display:block;margin-top:12px}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{display:flex;flex-direction:column;gap:22px;padding:20px 14px;position:sticky;top:0;height:100vh}
+.side nav{display:flex;flex-direction:column;gap:6px;flex:1}
+.navlink{display:flex;gap:10px;padding:10px 14px;border-radius:13px;color:var(--ink)}.navlink em{font-style:normal}
+.navlink:hover{background:var(--glass)}.navlink.on{background:var(--grad);box-shadow:0 8px 24px -10px var(--v)}
+.me{display:flex;gap:10px;align-items:center}.me>div:nth-child(2){flex:1;min-width:0}.me small{display:block}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--c));display:grid;place-items:center;font-weight:900;flex:none}
+.avatar.big{width:84px;height:84px;font-size:2.2rem}
+.main{padding:26px;display:flex;flex-direction:column;gap:16px;min-width:0;max-width:1150px;width:100%}
+.announce{border-radius:14px;padding:10px 16px;border-color:#ffc24766}
+.empty{text-align:center;padding:44px 20px}
+.badge{font-size:.75rem;border:1px solid var(--line);border-radius:20px;padding:1px 10px;white-space:nowrap}
+.badge.ok{color:var(--c);border-color:#22e3d666}.badge.bad,.badge.p-high{color:#ff8fa3;border-color:#ff5c7a66}
+.badge.s-open{color:var(--amber);border-color:#ffc24766}.badge.s-answered{color:var(--c)}.badge.s-assigned{color:#b9a8ff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:.9rem;color:var(--muted);background:none;border:1px solid var(--line);border-radius:20px;padding:4px 14px;cursor:pointer}
+.tabs button.on{color:#fff;background:var(--grad);border-color:transparent}
+.list,.thread{display:flex;flex-direction:column;gap:10px}
+.ticket{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;cursor:pointer;border-right:4px solid var(--v)}
+.ticket.high{border-right-color:var(--p)}.ticket.low{border-right-color:var(--c)}.ticket a{color:var(--ink)}.ticket small{display:block}
+.bubble{align-self:flex-start;max-width:80%;background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:10px 16px}
+.bubble.mine{align-self:flex-end;background:#7c5cff30}.bubble p,.msg p{white-space:pre-wrap;overflow-wrap:anywhere}
+.thread+form .btn{margin-top:10px}
+.narrow{max-width:460px}.inline{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.inline .field{flex:1;min-width:150px;margin:0}.inline .btn{margin-bottom:2px}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.stat span{font-size:1.6rem}.stat b{display:block;font-size:2.1rem;line-height:1.5}
+.chart{display:flex;gap:12px;height:200px;margin-top:12px}.chart>div{flex:1;display:flex;flex-direction:column;text-align:center}
+.bars2{flex:1;display:flex;justify-content:center;align-items:flex-end;gap:4px;border-bottom:1px solid var(--line)}
+.bars2 i{width:14px;border-radius:6px 6px 0 0;min-height:2px}
+i.u,.legend .u::before{background:var(--v)}i.t,.legend .t::before{background:var(--c)}
+.legend{display:flex;gap:16px;font-size:.8rem}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:right;padding:9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:400}td select{width:auto}
+.modal{position:fixed;inset:0;background:#05040dcc;display:grid;place-items:center;padding:16px;z-index:20}
+.modal .card{width:min(100%,420px);background:#161230;border:1px solid var(--line);max-height:90vh;overflow:auto}
+#toasts{position:fixed;bottom:100px;left:16px;z-index:30;display:flex;flex-direction:column;gap:8px}
+.toast{background:#1d1840;border:1px solid var(--line);border-right:4px solid var(--v);border-radius:12px;padding:9px 16px;max-width:320px}
+.toast.ok{border-right-color:var(--c)}.toast.bad{border-right-color:var(--p)}
+.roompage{height:100vh;height:100dvh;display:flex;flex-direction:column;gap:10px;padding:10px}
+.roomtop{display:flex;gap:14px;align-items:center;border-radius:16px;padding:8px 16px}.roomtop>b{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.roombody{flex:1;display:grid;grid-template-columns:1fr 320px;gap:10px;min-height:0}
+.stage{position:relative;min-height:0;display:flex;flex-direction:column;gap:10px}
+.videos{flex:1;min-height:0;overflow:auto;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));grid-auto-rows:minmax(170px,1fr)}
+.tile{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#2a2160,#120f2b);border:2px solid var(--line);display:grid;place-items:center;min-height:0;transition:box-shadow .15s,border-color .15s}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.tile.video video{opacity:1}.tile.video .avatar{display:none}.tile.self.video:not(.sharing) video{transform:scaleX(-1)}
+.tile.sharing{grid-column:1/-1;grid-row:span 2}.tile.sharing video{object-fit:contain;background:#000}
+.tile.speaking{border-color:var(--c);box-shadow:0 0 0 3px #22e3d655,0 0 30px #22e3d666}
+.tile.lost{border-color:var(--p);opacity:.6}
+.tag{position:absolute;bottom:8px;right:8px;background:#000a;border-radius:10px;padding:0 10px;font-size:.82rem}
+.hand{position:absolute;top:8px;left:10px;font-size:1.8rem}
+.board{display:none;flex:1;min-height:0;flex-direction:column;gap:8px;align-items:center}
+.boarding .board{display:flex}.boarding .videos{flex:0 0 120px;display:flex}.boarding .tile{flex:0 0 180px}
+.board canvas{background:#fff;border-radius:14px;max-width:100%;max-height:calc(100% - 90px);aspect-ratio:16/9;touch-action:none;cursor:crosshair}.board canvas.ro{cursor:default}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+.floats{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.floats span{position:absolute;bottom:0;font-size:2.6rem;animation:up 2.6s ease-out forwards;text-align:center}.floats small{display:block;font-size:.7rem;color:#fff}
+@keyframes up{to{bottom:80%;opacity:0}}
+.roomside{border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.sidebody{flex:1;min-height:0;display:flex;flex-direction:column}
+.pane{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}.pane form{flex-wrap:nowrap}
+.chatlog,.people,.pollbox{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.msg{background:var(--glass);border-radius:12px;padding:5px 11px;align-self:flex-start;max-width:90%}.msg.mine{align-self:flex-end;background:#7c5cff33}.msg b{font-size:.78rem;color:var(--c)}
+.person{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.person b{flex:1}
+.option{position:relative;display:flex;justify-content:space-between;font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:12px;padding:6px 12px;cursor:pointer;overflow:hidden;flex:none}
+.option i{position:absolute;inset:0 0 0 auto;background:#7c5cff55;transition:width .4s}.option span,.option b{position:relative}
+.dock{display:flex;gap:8px;justify-content:center;border-radius:20px;padding:8px;overflow-x:auto;flex:none}
+.dbtn{font:inherit;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:15px;min-width:66px;padding:4px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.dbtn span{font-size:1.35rem}.dbtn small{font-size:.68rem;color:inherit}
+.dbtn.on{background:var(--grad);border-color:transparent}.dbtn.leave{background:#e11d48}.dbtn.emoji{min-width:46px;font-size:1.3rem}.dbtn.mobile{display:none}
+@media(max-width:820px){
+ .shell{display:block}.side{position:static;height:auto;gap:10px}.side nav{flex-direction:row;overflow-x:auto}.navlink{white-space:nowrap}.main{padding:14px}
+ .roombody{grid-template-columns:1fr}.roomside{display:none;position:fixed;inset:64px 10px 92px;z-index:10;background:#161230}.roomside.open{display:flex}
+ .dock{justify-content:flex-start}.dbtn.mobile{display:flex}.roomtop .logo b{display:none}
+}
+.roomside .tabs{flex-wrap:nowrap}.roomside .tabs button{flex:1;padding:3px 4px;font-size:.78rem;white-space:nowrap}
+</style></head>
+<body><div class="aurora"><i></i><i></i><i></i></div><div id="app"></div><div id="toasts" aria-live="polite"></div>
+<script>
+'use strict';
+// DEMO ONLY: fake server living in this tab. Nothing is stored or sent anywhere.
+(() => {
+  const now = Date.now(), day = 864e5;
+  const admin = { id: 1, username: 'admin', name: 'مدیر آزمایشی', role: 'admin' };
+  const db = {
+    user: null,
+    config: { siteName: 'همآوا', announcement: 'نسخه نمایشی: با هر نام و رمزی وارد شوید. اطلاعات ذخیره نمی‌شود.', registration: true },
+    users: [{ ...admin, blocked: 0 }, { id: 2, username: 'sara', name: 'سارا احمدی', role: 'user', blocked: 0 }, { id: 3, username: 'support', name: 'رضا پشتیبان', role: 'support', blocked: 0 }],
+    rooms: [{ code: 'demo1234', title: 'کلاس طراحی', owner: admin.name, guests: true, hasPassword: false, online: 3 }],
+    tickets: [{ id: 1, user_id: 2, user_name: 'سارا احمدی', assignee_id: null, assignee_name: null, subject: 'صدای میکروفون قطع می‌شود', category: 'فنی', priority: 'high', status: 'open', updated: now }],
+    messages: [{ ticket_id: 1, user_id: 2, name: 'سارا احمدی', role: 'user', body: 'در جلسه دیروز صدا چند بار قطع شد.', created: now }],
+    logs: [{ created: now, actor: 'admin', action: 'ورود به نسخه نمایشی' }]
+  };
+  let room = null, ticketStream = null, poll = null, peers = [];
+  class FakeEventSource {
+    constructor(url) {
+      this.on = {};
+      if (url === '/api/events') { ticketStream = this; return; }
+      room = this;
+      setTimeout(() => {
+        const you = { id: 'me', name: db.user?.name || 'مهمان', host: true, mic: false, cam: false, screen: false, hand: false, draw: true };
+        peers = [['p1', 'مینا', true], ['p2', 'علی', false]].map(([id, name, mic]) => ({ id, name, mic, host: false, cam: false, screen: false, hand: false, draw: false }));
+        poll = null;
+        this.emit('welcome', { you, token: 'demo', peers, strokes: [], poll: null, locked: false, chatOff: false,
+          chat: [{ from: 'p1', name: 'مینا', text: 'سلام، صدا عالیه 👌' }] });
+      }, 100);
+    }
+    addEventListener(type, fn) { this.on[type] = fn; }
+    emit(type, data) { this.on[type]?.({ data: JSON.stringify(data) }); }
+    close() { this.closed = true; }
+  }
+  window.EventSource = FakeEventSource;
+  const flags = { locked: false, chatOff: false };
+  const pollView = () => poll && { q: poll.q, options: poll.options, open: poll.open, counts: poll.options.map((_, i) => (poll.vote === i ? 1 : 0)) };
+  function action(b) {
+    const p = peers.find(x => x.id === b.to), me = db.user?.name || 'مهمان';
+    if (b.type === 'chat') room.emit('chat', { from: 'me', name: me, text: b.text });
+    if (b.type === 'react') room.emit('react', { from: 'me', name: me, emoji: b.emoji });
+    if (b.type === 'poll') { poll = { q: b.q, options: b.options, open: true }; room.emit('poll', pollView()); }
+    if (b.type === 'vote') { poll.vote = b.option; room.emit('poll', pollView()); }
+    if (b.type === 'poll-close') { poll.open = false; room.emit('poll', pollView()); }
+    if (b.type === 'flags') { if ('locked' in b) flags.locked = b.locked; if ('chatOff' in b) flags.chatOff = b.chatOff; room.emit('flags', { ...flags }); }
+    if (b.type === 'mute' && p) { p.mic = false; room.emit('peer-update', p); }
+    if (b.type === 'mute-all') peers.forEach(x => { x.mic = false; room.emit('peer-update', x); });
+    if (b.type === 'allow-draw' && p) { p.draw = b.value; room.emit('peer-update', p); }
+    if (b.type === 'kick' && p) room.emit('peer-leave', { id: p.id });
+  }
+  function handle(method, url, b) {
+    const path = url.replace('/api', ''), id = Number(path.split('/')[2]), u = db.user;
+    const addUser = role => { const x = { id: Date.now(), username: b.username, name: b.name || b.username, role, blocked: 0 }; db.users.unshift(x); return x; };
+    if (path === '/me') return { user: u, config: db.config, categories: ['فنی', 'مالی', 'اتاق و جلسه', 'حساب کاربری', 'سایر'], iceServers: [] };
+    if (path === '/login') { db.user = { ...admin }; return {}; }
+    if (path === '/register') { db.user = { ...addUser('admin') }; return {}; }
+    if (path === '/logout') { db.user = null; return {}; }
+    if (path === '/password') return {};
+    if (path === '/rooms' && method === 'GET') return { rooms: db.rooms };
+    if (path === '/rooms') { const code = 'demo' + Math.floor(Math.random() * 9000 + 1000); db.rooms.unshift({ code, title: b.title, owner: u.name, guests: b.guests, hasPassword: !!b.password, online: 0 }); return { code }; }
+    if (path.endsWith('/enter')) return { ticket: 'demo', guestKey: 'demo' };
+    if (path.endsWith('/action')) { action(b); return {}; }
+    if (path.startsWith('/rooms/')) {
+      const code = path.split('/')[2];
+      if (method === 'DELETE') { db.rooms = db.rooms.filter(r => r.code !== code); return {}; }
+      return { room: db.rooms.find(r => r.code === code) || { code, title: 'اتاق آزمایشی', owner: admin.name, guests: true, online: 2 } };
+    }
+    const t = db.tickets.find(x => x.id === id);
+    const changed = () => { t.updated = Date.now(); setTimeout(() => ticketStream?.emit('ticket', { id }), 50); return {}; };
+    const say = (tid, body) => db.messages.push({ ticket_id: tid, user_id: u.id, name: u.name, role: u.role, body, created: Date.now() });
+    if (path === '/tickets' && method === 'GET') return { tickets: db.tickets };
+    if (path === '/tickets') { const n = db.tickets.length + 1; db.tickets.unshift({ id: n, user_id: u.id, user_name: u.name, assignee_id: null, subject: b.subject, category: b.category, priority: b.priority, status: 'open', updated: Date.now() }); say(n, b.message); return { id: n }; }
+    if (path.endsWith('/accept')) { Object.assign(t, { assignee_id: u.id, assignee_name: u.name, status: 'assigned' }); return changed(); }
+    if (path.endsWith('/release')) { Object.assign(t, { assignee_id: null, assignee_name: null, status: 'open' }); return changed(); }
+    if (path.endsWith('/reply')) { say(id, b.message); t.status = 'answered'; return changed(); }
+    if (path.endsWith('/close')) { t.status = 'closed'; return changed(); }
+    if (path.startsWith('/tickets/')) return { ticket: t, messages: db.messages.filter(m => m.ticket_id === id) };
+    if (path === '/admin/overview') return {
+      stats: { users: db.users.length, rooms: db.rooms.length, live: 1, people: 3, openTickets: db.tickets.filter(x => x.status !== 'closed').length },
+      days: [2, 4, 3, 6, 5, 8, 7].map((n, i) => ({ day: now - (6 - i) * day, users: n, tickets: Math.ceil(n / 2) })),
+      users: db.users, rooms: db.rooms, logs: db.logs };
+    if (path === '/admin/users') { addUser(b.role); return {}; }
+    if (path.startsWith('/admin/users/')) {
+      const uid = Number(path.split('/')[3]);
+      if (method === 'DELETE') db.users = db.users.filter(x => x.id !== uid);
+      else Object.assign(db.users.find(x => x.id === uid), b.role && { role: b.role }, 'blocked' in b && { blocked: b.blocked });
+      return {};
+    }
+    if (path === '/admin/settings') { Object.assign(db.config, b); return {}; }
+    return {};
+  }
+  window.fetch = async (url, o = {}) => {
+    const data = handle(o.method || 'GET', url, o.body ? JSON.parse(o.body) : {});
+    return { ok: true, json: async () => JSON.parse(JSON.stringify(data)) };
+  };
+})();
+
+</script>
+<script>
+const App = { user: null, config: { siteName: 'همآوا' }, cleanups: [] };
+
+// All user content goes through text nodes, never innerHTML.
+function h(tag, props, ...kids) {
+  const [name, ...cls] = tag.split('.');
+  const el = document.createElement(name || 'div');
+  if (cls.length) el.className = cls.join(' ');
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className += ' ' + v;
+    else if (k in el && typeof v !== 'string') el[k] = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(Infinity).filter(k => k != null && k !== false));
+  return el;
+}
+const $app = () => document.getElementById('app');
+const fa = n => Number(n).toLocaleString('fa-IR');
+const date = t => new Date(t).toLocaleString('fa-IR', { dateStyle: 'medium', timeStyle: 'short' });
+const ROLE = { admin: 'مدیر', support: 'پشتیبان', user: 'کاربر' };
+const isStaff = () => App.user && App.user.role !== 'user';
+
+async function api(method, url, body) {
+  const res = await fetch('/api' + url, { method, headers: { 'X-Hamava': '1', 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'خطا در ارتباط با سرور');
+  return data;
+}
+function toast(msg, kind = '') {
+  const t = h('div.toast', { class: kind }, msg);
+  document.getElementById('toasts').append(t);
+  setTimeout(() => t.remove(), 4200);
+}
+// Run an async action and show its error to the person.
+const act = fn => async e => { e?.preventDefault?.(); try { await fn(e); } catch (err) { toast(err.message, 'bad'); } };
+
+const field = (label, props = {}) => h('label.field', null, h('span', null, label), h(props.rows ? 'textarea' : 'input', props));
+const select = (label, options, props = {}) => {
+  const s = h('select', props, options.map(([v, t]) => h('option', { value: v }, t)));
+  if (props.value !== undefined) s.value = props.value;
+  return label ? h('label.field', null, h('span', null, label), s) : s;
+};
+const formData = form => Object.fromEntries([...form.elements].filter(e => e.name).map(e => [e.name, e.type === 'checkbox' ? e.checked : e.value]));
+const check = (label, name, checked) => h('label.check', null, h('input', { type: 'checkbox', name, checked }), h('span', null, label));
+
+function modal(title, ...body) {
+  const close = () => wrap.remove();
+  const wrap = h('div.modal', { onclick: e => e.target === wrap && close() },
+    h('div.card', { role: 'dialog' }, h('div.row.between', null, h('h3', null, title), h('button.btn.ghost.sm', { onclick: close }, '✕')), ...body));
+  document.body.append(wrap);
+  App.cleanups.push(close);
+  return close;
+}
+
+const logo = () => h('a.logo', { href: '#/' }, h('span.bars', null, h('i'), h('i'), h('i'), h('i')), h('b', null, App.config.siteName));
+
+function shell(active, ...content) {
+  const link = (href, icon, label) => h('a.navlink', { href, class: active === href ? 'on' : '' }, h('span', null, icon), h('em', null, label));
+  $app().replaceChildren(
+    h('div.shell', null,
+      h('aside.side.glass', null, logo(),
+        h('nav', null,
+          link('#/dashboard', '🎙️', 'اتاق‌های من'),
+          link('#/tickets', '🎫', isStaff() ? 'میز پشتیبانی' : 'پشتیبانی'),
+          App.user.role === 'admin' && link('#/admin', '🛠️', 'پنل مدیریت'),
+          link('#/profile', '👤', 'حساب من')),
+        h('div.me', null, h('div.avatar', null, App.user.name[0]), h('div', null, h('b', null, App.user.name), h('small', null, ROLE[App.user.role])),
+          h('button.btn.ghost.sm', { title: 'خروج', onclick: act(async () => { await api('POST', '/logout'); await refreshMe(); location.hash = '#/'; }) }, '⏻'))),
+      h('main.main', null, App.config.announcement && h('div.announce.glass', null, '📣 ', App.config.announcement), ...content)));
+}
+
+let eventSource;
+async function refreshMe() {
+  const data = await api('GET', '/me');
+  Object.assign(App, data);
+  document.title = App.config.siteName;
+  eventSource?.close(); eventSource = null;
+  if (App.user) {
+    eventSource = new EventSource('/api/events');
+    eventSource.addEventListener('ticket', e => window.dispatchEvent(new CustomEvent('ticket', { detail: JSON.parse(e.data) })));
+  }
+}
+
+</script>
+<script>
+const STATUS = { open: 'در صف', assigned: 'در حال بررسی', answered: 'پاسخ داده شد', closed: 'بسته' };
+const PRIO = { low: 'کم', normal: 'معمولی', high: 'فوری' };
+const badge = (text, kind) => h('span.badge', { class: kind }, text);
+
+function waveCanvas() {
+  const c = h('canvas.wave'), ctx = c.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf;
+  function draw(t) {
+    const w = c.width = c.clientWidth, ht = c.height = c.clientHeight;
+    ['#7c5cff', '#22e3d6', '#ff4d9d'].forEach((color, k) => {
+      ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.globalAlpha = .85;
+      for (let x = 0; x <= w; x += 6) {
+        const env = Math.sin(Math.PI * x / w) ** 2;
+        const y = ht / 2 + Math.sin(x / (38 + k * 14) + t / (420 + k * 160) + k * 2) * env * ht * (.36 - k * .07);
+        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+    });
+    if (!still) raf = requestAnimationFrame(draw);
+  }
+  raf = requestAnimationFrame(draw);
+  App.cleanups.push(() => cancelAnimationFrame(raf));
+  return c;
+}
+
+const Pages = {
+  landing() {
+    const feature = (i, t, d) => h('div.card.glass.feature', null, h('span', null, i), h('h3', null, t), h('p', null, d));
+    const code = h('input', { placeholder: 'کد یا لینک اتاق', dir: 'ltr', 'aria-label': 'کد اتاق' });
+    $app().replaceChildren(h('div.landing', null,
+      h('header.row.between', null, logo(), h('div.row', null,
+        App.user ? h('a.btn', { href: '#/dashboard' }, 'پنل من') : [
+          h('a.btn.ghost', { href: '#/login' }, 'ورود'),
+          App.config.registration && h('a.btn', { href: '#/register' }, 'ثبت‌نام')])),
+      App.config.announcement && h('div.announce.glass', null, '📣 ', App.config.announcement),
+      h('section.hero', null,
+        h('h1', null, 'همه صداها، ', h('span.grad', null, 'یک آوا')),
+        h('p', null, 'کلاس، وبینار و جلسه آنلاین با صدا، تصویر، اشتراک صفحه، تخته سفید و گفت‌وگوی زنده؛ مستقیم داخل مرورگر.'),
+        h('form.join.glass', { onsubmit: e => { e.preventDefault(); const c = code.value.trim().split('/').pop(); if (c) location.hash = '#/r/' + c; } }, code, h('button.btn', null, 'ورود به اتاق')),
+        waveCanvas()),
+      h('section.grid', null,
+        feature('🎥', 'صدا و تصویر زنده', 'ارتباط مستقیم و رمزشده بین شرکت‌کننده‌ها.'),
+        feature('🖥️', 'اشتراک صفحه', 'اسلاید و دمو را بدون نصب برنامه نشان بدهید.'),
+        feature('🎨', 'تخته سفید', 'هم‌زمان بنویسید و با اجازه استاد همکاری کنید.'),
+        feature('📊', 'نظرسنجی و دست‌بلندکردن', 'کلاس را تعاملی نگه دارید.'),
+        feature('🛡️', 'کنترل کامل میزبان', 'قفل اتاق، رمز، اخراج و بستن میکروفون‌ها.'),
+        feature('🎫', 'پشتیبانی تیکتی', 'پشتیبان‌ها تیکت را می‌پذیرند و زنده پاسخ می‌دهند.'))));
+  },
+
+  auth(mode) {
+    const reg = mode === 'register';
+    $app().replaceChildren(h('div.center', null, h('form.card.glass.auth', {
+      onsubmit: act(async e => {
+        await api('POST', reg ? '/register' : '/login', formData(e.target));
+        await refreshMe(); location.hash = '#/dashboard';
+      })
+    }, logo(), h('h2', null, reg ? 'ساخت حساب' : 'خوش آمدید'),
+      reg && field('نام و نام خانوادگی', { name: 'name', required: true }),
+      field('نام کاربری', { name: 'username', dir: 'ltr', autocomplete: 'username', required: true }),
+      field('رمز عبور', { name: 'password', type: 'password', dir: 'ltr', minlength: reg ? '8' : null, autocomplete: reg ? 'new-password' : 'current-password', required: true }),
+      h('button.btn.block', null, reg ? 'ثبت‌نام' : 'ورود'),
+      reg ? h('a', { href: '#/login' }, 'حساب دارم') : App.config.registration && h('a', { href: '#/register' }, 'حساب ندارم، می‌سازم'))));
+  },
+
+  async dashboard() {
+    const { rooms } = await api('GET', '/rooms');
+    const link = r => location.origin + '/#/r/' + r.code;
+    const create = () => {
+      const close = modal('اتاق جدید', h('form', {
+        onsubmit: act(async e => { const { code } = await api('POST', '/rooms', formData(e.target)); close(); location.hash = '#/r/' + code; })
+      }, field('عنوان', { name: 'title', required: true, placeholder: 'مثلاً کلاس ریاضی' }),
+        field('رمز اتاق (اختیاری)', { name: 'password' }),
+        check('مهمان بدون حساب هم بتواند وارد شود', 'guests', true),
+        h('button.btn.block', null, 'بساز و وارد شو')));
+    };
+    shell('#/dashboard',
+      h('div.row.between', null, h('h2', null, 'سلام ' + App.user.name + ' 👋'), h('button.btn', { onclick: create }, '＋ اتاق جدید')),
+      rooms.length ? h('div.grid', null, rooms.map(r => h('div.card.glass.room-card', null,
+        h('div.row.between', null, h('h3', null, r.title), r.online ? badge(fa(r.online) + ' آنلاین', 'ok') : badge('خالی')),
+        h('small', { dir: 'ltr' }, r.code), h('div.row', null, r.hasPassword && badge('🔒 رمزدار'), badge(r.guests ? 'ورود مهمان آزاد' : 'فقط اعضا')),
+        h('div.row', null,
+          h('a.btn', { href: '#/r/' + r.code }, 'ورود'),
+          h('button.btn.ghost', { onclick: act(async () => { await navigator.clipboard.writeText(link(r)); toast('لینک کپی شد', 'ok'); }) }, 'کپی لینک'),
+          h('button.btn.ghost.danger', { onclick: act(async () => { if (confirm('اتاق حذف شود؟')) { await api('DELETE', '/rooms/' + r.code); router(); } }) }, 'حذف')))))
+        : h('div.card.glass.empty', null, h('h3', null, 'هنوز اتاقی نساخته‌اید'), h('p', null, 'اولین اتاق را بسازید و لینک آن را برای بقیه بفرستید.'), h('button.btn', { onclick: create }, 'ساخت اولین اتاق')));
+  },
+
+  async tickets() {
+    const list = h('div.list');
+    let filter = isStaff() ? 'queue' : 'all', items = [];
+    const filters = { queue: ['صف انتظار', t => !t.assignee_id && t.status !== 'closed'], mine: ['تیکت‌های من', t => t.assignee_id === App.user.id && t.status !== 'closed'], all: ['همه', () => true] };
+    const tabs = h('div.tabs');
+    const accept = t => act(async e => { e.stopPropagation(); await api('POST', `/tickets/${t.id}/accept`); toast('تیکت پذیرفته شد', 'ok'); location.hash = '#/tickets/' + t.id; });
+    function render() {
+      tabs.replaceChildren(...(isStaff() ? Object.entries(filters).map(([k, [label, f]]) =>
+        h('button', { class: k === filter ? 'on' : '', onclick: () => { filter = k; render(); } }, `${label} (${fa(items.filter(f).length)})`)) : []));
+      const shown = items.filter(filters[filter][1]);
+      list.replaceChildren(...(shown.length ? shown.map(t => h('div.card.glass.ticket', { class: t.priority, onclick: () => location.hash = '#/tickets/' + t.id },
+        h('div', null, h('a', { href: '#/tickets/' + t.id }, h('b', null, `#${fa(t.id)} — ${t.subject}`)),
+          h('small', null, `${t.category} • ${t.user_name} • ${date(t.updated)}` + (t.assignee_name ? ` • پشتیبان: ${t.assignee_name}` : ''))),
+        h('div.row', null, badge(PRIO[t.priority], 'p-' + t.priority), badge(STATUS[t.status], 's-' + t.status),
+          isStaff() && !t.assignee_id && t.status !== 'closed' && h('button.btn.sm', { onclick: accept(t) }, '✋ قبول می‌کنم'))))
+        : [h('div.card.glass.empty', null, filter === 'queue' ? 'تیکتی در صف نیست 🎉' : 'تیکتی وجود ندارد.')]));
+    }
+    const load = async () => { items = (await api('GET', '/tickets')).tickets; render(); };
+    await load();
+    const onTicket = () => load().catch(() => {});
+    window.addEventListener('ticket', onTicket);
+    App.cleanups.push(() => window.removeEventListener('ticket', onTicket));
+    const create = () => {
+      const close = modal('تیکت جدید', h('form', { onsubmit: act(async e => { const { id } = await api('POST', '/tickets', formData(e.target)); close(); location.hash = '#/tickets/' + id; }) },
+        field('موضوع', { name: 'subject', required: true }),
+        select('دسته', App.categories.map(c => [c, c]), { name: 'category' }),
+        select('اولویت', Object.entries(PRIO), { name: 'priority', value: 'normal' }),
+        field('توضیح مشکل', { name: 'message', rows: '5', required: true }),
+        h('button.btn.block', null, 'ارسال تیکت')));
+    };
+    shell('#/tickets', h('div.row.between', null, h('h2', null, isStaff() ? 'میز پشتیبانی' : 'پشتیبانی'), h('button.btn', { onclick: create }, '＋ تیکت جدید')), tabs, list);
+  },
+
+  async ticket(id) {
+    const head = h('div.card.glass'), thread = h('div.thread'), box = h('textarea', { rows: '3', placeholder: 'پاسخ خود را بنویسید…' });
+    const form = h('form.card.glass', { onsubmit: act(async () => { await api('POST', `/tickets/${id}/reply`, { message: box.value }); box.value = ''; await load(); }) }, box, h('button.btn', null, 'ارسال پاسخ'));
+    const post = (path, msg) => act(async () => { await api('POST', `/tickets/${id}/${path}`); toast(msg, 'ok'); await load(); });
+    async function load() {
+      const { ticket: t, messages } = await api('GET', '/tickets/' + id);
+      const owner = t.user_id === App.user.id, handler = t.assignee_id === App.user.id || App.user.role === 'admin', closed = t.status === 'closed';
+      head.replaceChildren(h('div.row.between', null, h('h2', null, `#${fa(t.id)} — ${t.subject}`), h('div.row', null, badge(PRIO[t.priority], 'p-' + t.priority), badge(STATUS[t.status], 's-' + t.status))),
+        h('small', null, `${t.category} • ${t.user_name} • پشتیبان: ${t.assignee_name || 'هنوز کسی نپذیرفته'}`),
+        h('div.row', null,
+          isStaff() && !t.assignee_id && !closed && h('button.btn', { onclick: post('accept', 'تیکت پذیرفته شد') }, '✋ قبول می‌کنم'),
+          isStaff() && t.assignee_id && handler && !closed && h('button.btn.ghost', { onclick: post('release', 'به صف برگشت') }, 'برگشت به صف'),
+          (owner || handler) && !closed && h('button.btn.ghost.danger', { onclick: post('close', 'تیکت بسته شد') }, 'بستن تیکت')));
+      thread.replaceChildren(...messages.map(m => h('div.bubble', { class: m.user_id === App.user.id ? 'mine' : '' },
+        h('b', null, m.name || 'کاربر حذف‌شده', ' ', m.role && m.role !== 'user' && badge(ROLE[m.role], 'ok')), h('p', null, m.body), h('small', null, date(m.created)))));
+      form.hidden = closed || !(owner || handler);
+    }
+    await load();
+    const onTicket = e => e.detail.id === Number(id) && load().catch(() => {});
+    window.addEventListener('ticket', onTicket);
+    App.cleanups.push(() => window.removeEventListener('ticket', onTicket));
+    shell('#/tickets', h('a', { href: '#/tickets' }, '→ بازگشت'), head, thread, form);
+  },
+
+  profile() {
+    shell('#/profile', h('h2', null, 'حساب من'),
+      h('form.card.glass.narrow', { onsubmit: act(async e => { await api('POST', '/password', formData(e.target)); e.target.reset(); toast('رمز تغییر کرد', 'ok'); }) },
+        h('p', null, `${App.user.name} — ${App.user.username} — ${ROLE[App.user.role]}`),
+        field('رمز فعلی', { name: 'current', type: 'password', required: true }),
+        field('رمز جدید (حداقل ۸ نویسه)', { name: 'next', type: 'password', minlength: '8', required: true }),
+        h('button.btn', null, 'تغییر رمز')));
+  }
+};
+
+</script>
+<script>
+let adminTab = 'overview';
+const Admin = {
+  async page() {
+    const data = await api('GET', '/admin/overview');
+    const reload = () => Admin.page().catch(e => toast(e.message, 'bad'));
+    const table = (heads, rows) => h('div.card.glass.scroll', null, h('table', null, h('thead', null, h('tr', null, heads.map(x => h('th', null, x)))), h('tbody', null, rows.map(r => h('tr', null, r.map(c => h('td', null, c)))))));
+    const patch = (id, body) => act(async () => { try { await api('PATCH', '/admin/users/' + id, body); toast('ذخیره شد', 'ok'); } finally { reload(); } });
+
+    const views = {
+      overview: ['📈 نمای کلی', () => {
+        const s = data.stats, max = Math.max(1, ...data.days.flatMap(d => [d.users, d.tickets]));
+        const stat = (i, label, n) => h('div.card.glass.stat', null, h('span', null, i), h('b', null, fa(n)), h('small', null, label));
+        const bar = (n, cls, label) => h('i', { class: cls, style: `height:${n / max * 100}%`, title: `${label}: ${fa(n)}` });
+        return [h('div.stats', null, stat('👥', 'کاربران', s.users), stat('🎙️', 'اتاق‌ها', s.rooms), stat('🟢', 'اتاق فعال', s.live), stat('🧑‍🤝‍🧑', 'افراد آنلاین در اتاق', s.people), stat('🎫', 'تیکت باز', s.openTickets)),
+          h('div.card.glass', null, h('h3', null, 'هفت روز اخیر'), h('div.legend', null, h('span.u', null, 'کاربر جدید'), h('span.t', null, 'تیکت')),
+            h('div.chart', null, data.days.map(d => h('div', null, h('div.bars2', null, bar(d.users, 'u', 'کاربر'), bar(d.tickets, 't', 'تیکت')), h('small', null, new Date(d.day).toLocaleDateString('fa-IR', { weekday: 'short' }))))))];
+      }],
+      users: ['👥 کاربران', () => [
+        h('form.card.glass.inline', { onsubmit: act(async e => { await api('POST', '/admin/users', formData(e.target)); toast('کاربر ساخته شد', 'ok'); reload(); }) },
+          field('نام', { name: 'name', required: true }), field('نام کاربری', { name: 'username', dir: 'ltr', required: true }),
+          field('رمز (حداقل ۸)', { name: 'password', type: 'password', minlength: '8', required: true, autocomplete: 'new-password' }),
+          select('نقش', Object.entries(ROLE).reverse(), { name: 'role', value: 'support' }), h('button.btn', null, '＋ افزودن')),
+        table(['نام', 'نام کاربری', 'نقش', 'وضعیت', 'عملیات'], data.users.map(u => {
+          const self = u.id === App.user.id;
+          return [u.name, h('span', { dir: 'ltr' }, u.username),
+            select(null, Object.entries(ROLE), { value: u.role, disabled: self, onchange: e => patch(u.id, { role: e.target.value })(e) }),
+            u.blocked ? badge('مسدود', 'bad') : badge('فعال', 'ok'),
+            h('div.row', null,
+              !self && h('button.btn.sm.ghost', { onclick: patch(u.id, { blocked: !u.blocked }) }, u.blocked ? 'رفع مسدودی' : 'مسدود'),
+              h('button.btn.sm.ghost', { onclick: e => { const p = prompt('رمز جدید (حداقل ۸ نویسه):'); if (p) patch(u.id, { password: p })(e); } }, 'رمز'),
+              !self && h('button.btn.sm.ghost.danger', { onclick: act(async () => { if (confirm('کاربر و اطلاعاتش حذف شود؟')) { await api('DELETE', '/admin/users/' + u.id); reload(); } }) }, 'حذف'))];
+        }))]],
+      rooms: ['🎙️ اتاق‌ها', () => [table(['عنوان', 'سازنده', 'آنلاین', 'عملیات'], data.rooms.map(r => [r.title, r.owner, fa(r.online),
+        h('div.row', null, h('a.btn.sm', { href: '#/r/' + r.code }, 'ورود'), h('button.btn.sm.ghost.danger', { onclick: act(async () => { if (confirm('اتاق حذف شود؟')) { await api('DELETE', '/rooms/' + r.code); reload(); } }) }, 'بستن و حذف'))]))]],
+      settings: ['⚙️ تنظیمات', () => [h('form.card.glass.narrow', { onsubmit: act(async e => { await api('POST', '/admin/settings', formData(e.target)); await refreshMe(); toast('ذخیره شد', 'ok'); reload(); }) },
+        field('نام سایت', { name: 'siteName', value: App.config.siteName, required: true }),
+        field('اطلاعیه سراسری', { name: 'announcement', value: App.config.announcement }),
+        check('ثبت‌نام کاربران جدید باز باشد', 'registration', App.config.registration), h('button.btn', null, 'ذخیره'))]],
+      logs: ['🧾 گزارش‌ها', () => [table(['زمان', 'کاربر', 'رویداد'], data.logs.map(l => [date(l.created), l.actor, l.action]))]]
+    };
+    if (!location.hash.startsWith('#/admin')) return;
+    shell('#/admin', h('h2', null, 'پنل مدیریت'),
+      h('div.tabs', null, Object.entries(views).map(([k, [label]]) => h('button', { class: k === adminTab ? 'on' : '', onclick: () => { adminTab = k; reload(); } }, label))),
+      ...views[adminTab][1]());
+  }
+};
+
+</script>
+<script>
+const Room = {
+  async lobby(code, current) {
+    let room;
+    try { ({ room } = await api('GET', '/rooms/' + code)); }
+    catch (e) { toast(e.message, 'bad'); location.hash = '#/'; return; }
+    if (!current()) return;
+    const needName = !App.user;
+    if (needName && !room.guests) { toast('برای این اتاق باید وارد حساب شوید', 'bad'); location.hash = '#/login'; return; }
+    $app().replaceChildren(h('div.center', null, h('form.card.glass.auth', {
+      onsubmit: act(async e => {
+        const form = formData(e.target);
+        let guestKey; try { guestKey = localStorage.getItem('guestKey'); } catch {}
+        const res = await api('POST', `/rooms/${code}/enter`, { ...form, guestKey });
+        try { localStorage.setItem('guestKey', res.guestKey); } catch {}
+        if (current()) Room.open(room, res.ticket);
+      })
+    }, logo(), h('h2', null, room.title), h('small', null, `میزبان: ${room.owner} • ${fa(room.online)} نفر داخل اتاق`),
+      needName && field('نام شما', { name: 'name', required: true, minlength: '2' }),
+      room.hasPassword && field('رمز اتاق', { name: 'password', type: 'password' }),
+      h('button.btn.block', null, 'ورود به جلسه'),
+      h('a', { href: App.user ? '#/dashboard' : '#/' }, 'انصراف'))));
+  },
+
+  open(room, ticket) {
+    let you, token, flags = {}, sharing = false, alive = true;
+    const peers = new Map(), tracks = { audio: null, camera: null, screen: null };
+    let strokes = [], poll = null, unread = 0, sideTab = 'chat';
+    const audioCtx = window.AudioContext && new AudioContext();
+    const videoTrack = () => tracks.screen || tracks.camera;
+
+    // Outgoing requests are chained so signaling messages arrive in order.
+    let queue = Promise.resolve();
+    const send = (type, data = {}) => (queue = queue.then(() => api('POST', `/rooms/${room.code}/action`, { type, peer: you?.id, token, ...data })).catch(e => toast(e.message, 'bad')));
+
+    /* ----- layout ----- */
+    const grid = h('div.videos'), chatLog = h('div.chatlog'), people = h('div.people'), pollBox = h('div.pollbox'), floats = h('div.floats');
+    const chatInput = h('input', { placeholder: 'پیام…', maxlength: '1000' });
+    const chat = h('div.pane', null, chatLog, h('form.row', { onsubmit: e => { e.preventDefault(); if (chatInput.value.trim()) send('chat', { text: chatInput.value }); chatInput.value = ''; } }, chatInput, h('button.btn.sm', null, 'ارسال')));
+    const count = h('span.badge.ok');
+    const sideTabs = h('div.tabs'), sideBody = h('div.sidebody'), side = h('aside.roomside.glass', null, sideTabs, sideBody);
+    const board = Board(s => send('stroke', { stroke: s }), () => send('clear'), () => strokes);
+    const stage = h('section.stage', null, grid, board.el, floats);
+    const dock = h('footer.dock.glass');
+
+    function renderSide() {
+      const tab = (k, label) => h('button', { class: sideTab === k ? 'on' : '', onclick: () => { sideTab = k; if (k === 'chat') unread = 0; renderSide(); } }, label);
+      sideTabs.replaceChildren(tab('chat', '💬 گفت‌وگو' + (unread ? ` (${fa(unread)})` : '')), tab('people', '👥 افراد'), tab('poll', '📊 نظرسنجی'));
+      const pane = { chat, people, poll: pollBox }[sideTab];
+      if (sideBody.firstChild !== pane) sideBody.replaceChildren(pane);
+      chatInput.disabled = flags.chatOff && !you?.host;
+      chatInput.placeholder = chatInput.disabled ? 'گفت‌وگو توسط میزبان بسته شده' : 'پیام…';
+    }
+    function renderPeople() {
+      const all = [you, ...[...peers.values()].map(p => p.info)].filter(Boolean);
+      count.textContent = fa(all.length) + ' نفر';
+      people.replaceChildren(...all.map(p => h('div.person', null, h('div.avatar', null, p.name[0]),
+        h('b', null, p.name + (p.id === you.id ? ' (شما)' : ''), p.host && h('small', null, ' میزبان')),
+        h('span', null, p.hand && '✋', p.mic ? '🎤' : '🔇', p.draw && !p.host && '✏️'),
+        you.host && p.id !== you.id && !p.host && h('div.row', null,
+          p.mic && h('button.btn.sm.ghost', { onclick: () => send('mute', { to: p.id }) }, 'بی‌صدا'),
+          h('button.btn.sm.ghost', { onclick: () => send('allow-draw', { to: p.id, value: !p.draw }) }, p.draw ? 'لغو تخته' : 'اجازه تخته'),
+          h('button.btn.sm.ghost.danger', { onclick: () => confirm(`${p.name} اخراج شود؟`) && send('kick', { to: p.id }) }, 'اخراج')))));
+    }
+    function renderPoll() {
+      const total = poll ? poll.counts.reduce((a, b) => a + b, 0) : 0;
+      const nodes = [];
+      if (poll) nodes.push(h('h4', null, poll.q), ...poll.options.map((o, i) => h('button.option', { disabled: !poll.open, onclick: () => send('vote', { option: i }) },
+        h('i', { style: `width:${total ? poll.counts[i] / total * 100 : 0}%` }), h('span', null, o), h('b', null, fa(poll.counts[i])))),
+        h('small', null, poll.open ? `${fa(total)} رأی` : 'نظرسنجی بسته شد'));
+      else nodes.push(h('p.muted', null, 'هنوز نظرسنجی‌ای شروع نشده.'));
+      if (you?.host) {
+        if (poll?.open) nodes.push(h('button.btn.sm.ghost', { onclick: () => send('poll-close') }, 'پایان نظرسنجی'));
+        nodes.push(h('button.btn.sm', { onclick: () => {
+          const close = modal('نظرسنجی جدید', h('form', { onsubmit: e => { e.preventDefault(); const f = formData(e.target); send('poll', { q: f.q, options: f.options.split('\n').filter(x => x.trim()) }); close(); } },
+            field('سؤال', { name: 'q', required: true }), field('گزینه‌ها (هر خط یکی)', { name: 'options', rows: '4', required: true }), h('button.btn.block', null, 'شروع')));
+        } }, '＋ نظرسنجی جدید'));
+      }
+      pollBox.replaceChildren(...nodes);
+    }
+    function addChat(m) {
+      chatLog.append(h('div.msg', { class: m.from === you.id ? 'mine' : '' }, h('b', null, m.name), h('p', null, m.text)));
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    /* ----- tiles ----- */
+    function tile(info, self) {
+      const video = h('video', { autoplay: true, playsInline: true, muted: self });
+      const tag = h('span.tag'), hand = h('span.hand', null, '✋');
+      const el = h('div.tile', { class: self ? 'self' : '', ondblclick: () => el.requestFullscreen?.() }, video, h('div.avatar.big', null, info.name[0]), tag, hand);
+      grid.append(el);
+      return { el, video, tag, hand };
+    }
+    function paint(t, info) {
+      t.el.classList.toggle('video', info.cam || info.screen);
+      t.el.classList.toggle('sharing', info.screen);
+      t.tag.textContent = (info.mic ? '🎤 ' : '🔇 ') + info.name + (info.host ? ' ★' : '');
+      t.hand.hidden = !info.hand;
+    }
+    function watchVoice(stream, el) {
+      if (!audioCtx) return;
+      const an = audioCtx.createAnalyser(); an.fftSize = 256;
+      const src = audioCtx.createMediaStreamSource(stream); src.connect(an);
+      const buf = new Uint8Array(an.fftSize);
+      const timer = setInterval(() => {
+        if (!el.isConnected) { clearInterval(timer); src.disconnect(); return; }
+        an.getByteTimeDomainData(buf);
+        el.classList.toggle('speaking', Math.sqrt(buf.reduce((s, v) => s + (v - 128) ** 2, 0) / buf.length) > 6);
+      }, 150);
+    }
+
+    /* ----- WebRTC mesh ----- */
+    let selfTile;
+    function addPeer(info) {
+      const p = { info, tile: tile(info), pc: null, pending: [], chain: Promise.resolve() };
+      p.stream = new MediaStream(); p.tile.video.srcObject = p.stream;
+      peers.set(info.id, p); paint(p.tile, info);
+      return p;
+    }
+    function connect(p, initiator) {
+      const pc = p.pc = new RTCPeerConnection({ iceServers: App.iceServers });
+      pc.onicecandidate = e => e.candidate && send('signal', { to: p.info.id, data: { candidate: e.candidate } });
+      pc.ontrack = e => {
+        p.stream.addTrack(e.track);
+        p.tile.video.srcObject = p.stream;
+        p.tile.video.play().catch(() => {});
+        if (e.track.kind === 'audio') watchVoice(new MediaStream([e.track]), p.tile.el);
+      };
+      pc.oniceconnectionstatechange = async () => {
+        if (pc.iceConnectionState === 'failed' && initiator) { await pc.setLocalDescription(await pc.createOffer({ iceRestart: true })); send('signal', { to: p.info.id, data: { sdp: pc.localDescription } }); }
+        p.tile.el.classList.toggle('lost', ['failed', 'disconnected'].includes(pc.iceConnectionState));
+      };
+      if (initiator) p.chain = p.chain.then(async () => {
+        pc.addTransceiver(tracks.audio || 'audio', { direction: 'sendrecv' });
+        pc.addTransceiver(videoTrack() || 'video', { direction: 'sendrecv' });
+        await pc.setLocalDescription(await pc.createOffer());
+        send('signal', { to: p.info.id, data: { sdp: pc.localDescription } });
+      });
+      return pc;
+    }
+    async function onSignal(p, data) {
+      if (data.sdp) {
+        const pc = p.pc || connect(p, false);
+        await pc.setRemoteDescription(data.sdp);
+        if (data.sdp.type === 'offer') {
+          for (const t of pc.getTransceivers()) { t.direction = 'sendrecv'; await t.sender.replaceTrack(t.receiver.track.kind === 'audio' ? tracks.audio : videoTrack()); }
+          await pc.setLocalDescription(await pc.createAnswer());
+          send('signal', { to: p.info.id, data: { sdp: pc.localDescription } });
+        }
+        for (const c of p.pending.splice(0)) await pc.addIceCandidate(c);
+      } else if (data.candidate) {
+        if (p.pc?.remoteDescription) await p.pc.addIceCandidate(data.candidate);
+        else p.pending.push(data.candidate);
+      }
+    }
+    function dropPeer(id) {
+      const p = peers.get(id);
+      if (!p) return;
+      p.pc?.close(); p.tile.el.remove(); peers.delete(id);
+    }
+    function publish(kind, track) {
+      for (const p of peers.values()) p.pc?.getTransceivers().find(t => t.receiver.track.kind === kind)?.sender.replaceTrack(track).catch(() => {});
+    }
+
+    /* ----- local media ----- */
+    function syncSelf() {
+      Object.assign(you, { mic: !!tracks.audio, cam: !!tracks.camera, screen: !!tracks.screen });
+      selfTile.video.srcObject = videoTrack() ? new MediaStream([videoTrack()]) : null;
+      paint(selfTile, you); publish('audio', tracks.audio); publish('video', videoTrack());
+      send('media', { mic: you.mic, cam: you.cam, screen: you.screen, hand: you.hand });
+      renderDock(); renderPeople();
+    }
+    async function toggle(kind) {
+      audioCtx?.resume();
+      if (tracks[kind]) { tracks[kind].stop(); tracks[kind] = null; return syncSelf(); }
+      if (!navigator.mediaDevices) return toast('دوربین و میکروفون فقط روی HTTPS یا localhost کار می‌کنند', 'bad');
+      try {
+        const stream = kind === 'screen' ? await navigator.mediaDevices.getDisplayMedia({ video: true })
+          : await navigator.mediaDevices.getUserMedia(kind === 'audio' ? { audio: { echoCancellation: true, noiseSuppression: true } } : { video: { width: 640, height: 360 } });
+        const track = stream.getTracks()[0];
+        if (!alive) return track.stop();
+        tracks[kind] = track;
+        track.onended = () => { if (tracks[kind] === track) { tracks[kind] = null; syncSelf(); } };
+        if (kind === 'audio') watchVoice(new MediaStream([track]), selfTile.el);
+        syncSelf();
+      } catch { toast('دسترسی داده نشد یا دستگاهی پیدا نشد', 'bad'); }
+    }
+    function mute() { if (tracks.audio) { tracks.audio.stop(); tracks.audio = null; syncSelf(); toast('میزبان میکروفون شما را بست'); } }
+
+    function renderDock() {
+      const b = (icon, label, on, fn, cls = '') => h('button.dbtn', { class: (on ? 'on ' : '') + cls, onclick: fn, title: label, 'aria-pressed': String(!!on) }, h('span', null, icon), h('small', null, label));
+      dock.replaceChildren(
+        b(tracks.audio ? '🎤' : '🔇', 'میکروفون', tracks.audio, () => toggle('audio')),
+        b('🎥', 'دوربین', tracks.camera, () => toggle('camera')),
+        b('🖥️', 'اشتراک صفحه', tracks.screen, () => toggle('screen')),
+        b('🎨', 'تخته سفید', sharing, () => { sharing = !sharing; stage.classList.toggle('boarding', sharing); if (sharing) board.redraw(); renderDock(); }),
+        b('✋', 'دست', you?.hand, () => { you.hand = !you.hand; syncSelf(); }),
+        ...['👏', '❤️', '😂'].map(e => h('button.dbtn.emoji', { onclick: () => send('react', { emoji: e }) }, e)),
+        b('💬', 'پنل', false, () => side.classList.toggle('open'), 'mobile'),
+        you?.host && b('🛡️', 'مدیریت', false, hostMenu),
+        b('📴', 'خروج', false, () => { location.hash = App.user ? '#/dashboard' : '#/'; }, 'leave'));
+    }
+    function hostMenu() {
+      const close = modal('مدیریت اتاق',
+        h('button.btn.block', { onclick: () => { send('flags', { locked: !flags.locked }); close(); } }, flags.locked ? '🔓 باز کردن اتاق' : '🔒 قفل کردن اتاق'),
+        h('button.btn.block', { onclick: () => { send('flags', { chatOff: !flags.chatOff }); close(); } }, flags.chatOff ? '💬 باز کردن گفت‌وگو' : '🚫 بستن گفت‌وگو'),
+        h('button.btn.block', { onclick: () => { send('mute-all'); close(); } }, '🔇 بی‌صدا کردن همه'));
+    }
+
+    $app().replaceChildren(h('div.roompage', null,
+      h('header.roomtop.glass', null, logo(), h('b', null, room.title), count,
+        h('button.btn.sm.ghost', { onclick: act(async () => { await navigator.clipboard.writeText(location.href); toast('لینک دعوت کپی شد', 'ok'); }) }, '🔗 دعوت')),
+      h('div.roombody', null, stage, side), dock));
+
+    /* ----- server events ----- */
+    const es = new EventSource(`/api/rooms/${room.code}/events?ticket=${ticket}`);
+    const on = (type, fn) => es.addEventListener(type, e => fn(JSON.parse(e.data)));
+    const leave = () => {
+      if (!alive) return;
+      alive = false; es.close();
+      for (const id of [...peers.keys()]) dropPeer(id);
+      Object.values(tracks).forEach(t => t?.stop());
+      audioCtx?.close();
+    };
+    const end = msg => { leave(); toast(msg, 'bad'); location.hash = App.user ? '#/dashboard' : '#/'; };
+    App.cleanups.push(leave);
+    on('welcome', d => {
+      you = d.you; token = d.token; flags = d; strokes = d.strokes; poll = d.poll;
+      grid.replaceChildren(); chatLog.replaceChildren();
+      selfTile = tile(you, true); paint(selfTile, you);
+      for (const info of d.peers) connect(addPeer(info), true);
+      d.chat.forEach(addChat);
+      board.setEnabled(you.draw); board.redraw();
+      renderDock(); renderSide(); renderPeople(); renderPoll();
+    });
+    on('peer-join', info => { addPeer(info); renderPeople(); toast(info.name + ' وارد شد'); });
+    on('peer-leave', d => { dropPeer(d.id); renderPeople(); });
+    on('peer-update', info => {
+      if (info.id === you.id) { Object.assign(you, { draw: info.draw }); board.setEnabled(you.draw); }
+      else { const p = peers.get(info.id); if (!p) return; if (info.hand && !p.info.hand) toast('✋ ' + info.name); p.info = info; paint(p.tile, info); }
+      renderPeople();
+    });
+    on('signal', d => { const p = peers.get(d.from); if (p) p.chain = p.chain.then(() => onSignal(p, d.data)).catch(e => console.warn(e)); });
+    on('chat', m => { addChat(m); if (sideTab !== 'chat' && m.from !== you.id) { unread++; renderSide(); } });
+    on('react', d => { const f = h('span', { style: `right:${10 + Math.random() * 80}%` }, d.emoji, h('small', null, d.name)); floats.append(f); setTimeout(() => f.remove(), 2600); });
+    on('stroke', s => { strokes.push(s); board.draw(s); });
+    on('clear', () => { strokes = []; board.redraw(); });
+    on('poll', p => { if (p?.open && !poll?.open) { sideTab = 'poll'; renderSide(); } poll = p; renderPoll(); });
+    on('flags', f => { flags = f; renderSide(); toast(f.locked ? 'اتاق قفل است' : 'وضعیت اتاق به‌روز شد'); });
+    on('force-mute', mute);
+    on('kicked', () => end('شما از اتاق اخراج شدید'));
+    on('denied', d => end(d.msg));
+    // The entry ticket is single-use, so a dropped connection needs a fresh one.
+    on('expired', () => end('ارتباط قطع شد، دوباره وارد شوید'));
+  }
+};
+
+function Board(onStroke, onClear, getStrokes) {
+  const canvas = h('canvas', { width: 1600, height: 900 }), ctx = canvas.getContext('2d');
+  let color = '#111111', width = 4, enabled = false, pts = null;
+  function draw(s) {
+    ctx.strokeStyle = ctx.fillStyle = s.c; ctx.lineWidth = s.w; ctx.lineCap = ctx.lineJoin = 'round';
+    const p = s.p.map(([x, y]) => [x * 1600, y * 900]);
+    ctx.beginPath();
+    if (p.length === 1) { ctx.arc(...p[0], s.w / 2, 0, 7); ctx.fill(); return; }
+    ctx.moveTo(...p[0]); p.slice(1).forEach(q => ctx.lineTo(...q)); ctx.stroke();
+  }
+  function redraw() { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1600, 900); getStrokes().forEach(draw); }
+  const point = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  function flush(done) {
+    if (!pts) return;
+    const s = { c: color, w: width, p: pts };
+    getStrokes().push(s); onStroke(s);
+    pts = done ? null : [pts[pts.length - 1]];
+  }
+  canvas.addEventListener('pointerdown', e => { if (!enabled) return; canvas.setPointerCapture(e.pointerId); pts = [point(e)]; draw({ c: color, w: width, p: pts }); });
+  canvas.addEventListener('pointermove', e => { if (!pts) return; pts.push(point(e)); draw({ c: color, w: width, p: pts.slice(-2) }); if (pts.length > 40) flush(false); });
+  canvas.addEventListener('pointerup', () => flush(true));
+  canvas.addEventListener('pointercancel', () => flush(true));
+  const swatch = c => h('button.swatch', { style: `background:${c}`, 'aria-label': 'رنگ', onclick: () => { color = c; width = 4; } });
+  const tools = h('div.tools', null, ['#111111', '#7c5cff', '#e11d48', '#059669', '#d97706'].map(swatch),
+    h('button.btn.sm.ghost', { onclick: () => { color = '#ffffff'; width = 30; } }, '🧽 پاک‌کن'),
+    h('button.btn.sm.ghost', { onclick: () => enabled && confirm('تخته پاک شود؟') && onClear() }, '🗑️ پاک کردن همه'),
+    h('button.btn.sm.ghost', { onclick: () => h('a', { href: canvas.toDataURL(), download: 'hamava-board.png' }).click() }, '💾 ذخیره'));
+  const note = h('p.muted', null, 'برای نوشتن، میزبان باید اجازه تخته بدهد.');
+  return { el: h('div.board', null, tools, canvas, note), draw, redraw, setEnabled: v => { enabled = v; note.hidden = v; canvas.classList.toggle('ro', !v); } };
+}
+
+</script>
+<script>
+let navigation = 0;
+async function router() {
+  const run = ++navigation;
+  App.cleanups.splice(0).forEach(fn => fn());
+  const [page = '', id] = location.hash.replace(/^#\/?/, '').split('/');
+  try {
+    if (page === 'r' && id) return await Room.lobby(id, () => run === navigation);
+    if (page === 'login' || page === 'register') return App.user ? (location.hash = '#/dashboard') : Pages.auth(page);
+    if (!page) return Pages.landing();
+    if (!App.user) return (location.hash = '#/login');
+    if (page === 'dashboard') return await Pages.dashboard();
+    if (page === 'tickets') return await (id ? Pages.ticket(id) : Pages.tickets());
+    if (page === 'admin' && App.user.role === 'admin') return await Admin.page();
+    if (page === 'profile') return Pages.profile();
+    location.hash = '#/dashboard';
+  } catch (e) { toast(e.message, 'bad'); }
+}
+window.addEventListener('hashchange', router);
+refreshMe().then(router).catch(e => toast(e.message, 'bad'));
+
+</script>
+</body></html>
